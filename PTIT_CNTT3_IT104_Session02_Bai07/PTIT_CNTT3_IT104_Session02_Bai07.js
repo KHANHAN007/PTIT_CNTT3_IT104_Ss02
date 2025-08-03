@@ -1,0 +1,4 @@
+import { formatDate } from './formatData.js';
+
+const currentTime = new Date().toISOString();
+console.log("Ngày định dạng:", formatDate(currentTime));
