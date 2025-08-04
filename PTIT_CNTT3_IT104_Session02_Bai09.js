@@ -1,5 +1,5 @@
 function getStudentSummary(student) {
-    const { name, listMonhoc } = student;
+    const { name, age, listMonhoc } = student;
 
     const scores = listMonhoc.map(item => item.score);
     const total = scores.reduce((sum, score) => sum + score, 0);
@@ -18,19 +18,19 @@ function getStudentSummary(student) {
         curr.score < worst.score ? curr : worst
     );
 
-    return `${name} có điểm trung bình là ${average}, được xếp loại ${classification}. Môn học tốt nhất là ${bestSubject.subject} (${bestSubject.score}), môn học kém nhất là ${worstSubject.subject} (${worstSubject.score}).`;
+    return `${name} is ${age} yearl old.\nAverage score: ${average} -> ${classification}.\nBest subject: ${bestSubject.subject} (${bestSubject.score}).\nWeakest subject: ${worstSubject.subject} (${worstSubject.score}).`; 
 }
 
 
 const student = {
     name: "Linh",
-    age:20,
-  listMonhoc: [
-      { subject: "Math", score: 9 },
-      { subject: "Literature", score: 7.5 },
-      { subject: "English", score: 8.5 },
-      {subject: "History", score: 6.5 },
-  ]
+    age: 20,
+    listMonhoc: [
+        { subject: "Math", score: 9 },
+        { subject: "Literature", score: 7.5 },
+        { subject: "English", score: 8.5 },
+        { subject: "History", score: 6.5 },
+    ]
 };
 
 console.log(getStudentSummary(student));
